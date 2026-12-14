@@ -32,7 +32,7 @@ export const RowsRenderer = observer(function RowsRenderer(): ReactElement {
                         index={rowIndex}
                         item={item}
                         key={`row_${rowKey.key.get(item)}`}
-                        showSelectorCell={config.columnsHidable}
+                        showSelectorCell={config.selectorColumnEnabled}
                         checkboxColumnEnabled={config.checkboxColumnEnabled}
                     />
                 );

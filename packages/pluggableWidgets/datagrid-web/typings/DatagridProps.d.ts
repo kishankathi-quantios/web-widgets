@@ -119,6 +119,9 @@ export interface DatagridContainerProps {
     onClickTrigger: OnClickTriggerEnum;
     onClick?: ListActionValue;
     onSelectionChange?: ActionValue;
+    filtersPlaceholder?: ReactNode;
+    onExportClick?: ActionValue<{ gridName: Option<string> }>;
+    exportIconLabel?: DynamicValue<string>;
     onBeforeExport?: ActionValue<{
         gridName: Option<string>;
         columnTitles: Option<string>;
@@ -138,7 +141,6 @@ export interface DatagridContainerProps {
         startTime: Option<Date>;
         endTime: Option<Date>;
     }>;
-    filtersPlaceholder?: ReactNode;
     itemSelection?: SelectionSingleValue | SelectionMultiValue;
     itemSelectionMethod: ItemSelectionMethodEnum;
     autoSelect: boolean;
@@ -206,9 +208,11 @@ export interface DatagridPreviewProps {
     onClickTrigger: OnClickTriggerEnum;
     onClick: {} | null;
     onSelectionChange: {} | null;
+    filtersPlaceholder: { widgetCount: number; renderer: ComponentType<{ children: ReactNode; caption?: string }> };
+    onExportClick: {} | null;
+    exportIconLabel: string;
     onBeforeExport: {} | null;
     onAfterExport: {} | null;
-    filtersPlaceholder: { widgetCount: number; renderer: ComponentType<{ children: ReactNode; caption?: string }> };
     itemSelection: "None" | "Single" | "Multi";
     itemSelectionMethod: ItemSelectionMethodEnum;
     autoSelect: boolean;
