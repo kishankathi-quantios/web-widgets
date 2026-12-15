@@ -31,7 +31,7 @@ const ContentGuard = observer(function ContentGuard(props: PropsWithChildren): R
     if (loaderVM.isFirstLoad) {
         return (
             <RowSkeletonLoader
-                columnsHidable={config.columnsHidable}
+                columnsHidable={config.selectorColumnEnabled}
                 columnsSize={columnsCount}
                 pageSize={itemCount > 0 ? itemCount : pageSize}
                 useBorderTop
@@ -50,7 +50,7 @@ const ContentGuard = observer(function ContentGuard(props: PropsWithChildren): R
                 if (loaderVM.isFetchingNextBatch) {
                     return (
                         <RowSkeletonLoader
-                            columnsHidable={config.columnsHidable}
+                            columnsHidable={config.selectorColumnEnabled}
                             columnsSize={columnsCount}
                             pageSize={pageSize}
                             useBorderTop={false}

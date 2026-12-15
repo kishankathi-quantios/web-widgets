@@ -16,7 +16,8 @@ export function gridStyleAtom(
             ({
                 "--widgets-grid-template-columns": templateColumns(columns.visibleColumns, {
                     checkboxColumn: config.checkboxColumnEnabled,
-                    selectorColumn: config.selectorColumnEnabled
+                    selectorColumn: config.selectorColumnEnabled,
+                    selectorWidth: config.exportIconEnabled && config.columnsHidable ? "96px" : "54px"
                 }),
                 "--widgets-grid-table-height": asPx(gridSizeStore.gridContainerHeight)
             }) as CSSProperties
@@ -36,6 +37,7 @@ function templateColumns(
     optional: {
         checkboxColumn: boolean;
         selectorColumn: boolean;
+        selectorWidth: string;
     }
 ): string {
     const columnSizes = columns.map(c => c.getCssWidth());
@@ -49,7 +51,7 @@ function templateColumns(
     sizes.push(...columnSizes);
 
     if (optional.selectorColumn) {
-        sizes.push("54px");
+        sizes.push(optional.selectorWidth);
     }
 
     return sizes.join(" ");

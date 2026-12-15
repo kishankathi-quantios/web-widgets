@@ -6,12 +6,13 @@ import { ColumnId } from "./features/columns/GridColumn";
 import { Header } from "./features/columns/Header";
 import { useColumnsStore } from "./features/columns/tokens";
 import { useDatagridConfig } from "./features/core/tokens";
+import { ExportIcon } from "./features/data-export/ExportIcon";
 import { HeaderSkeletonLoader } from "./features/datasource/loader/HeaderSkeletonLoader";
 import { useGridSizeStore } from "./features/pagination/tokens";
 import { CheckboxColumnHeader } from "./features/selection/CheckboxColumnHeader";
 
 export function GridHeader(): ReactElement {
-    const { columnsHidable, id: gridId } = useDatagridConfig();
+    const { columnsHidable, exportIconEnabled, id: gridId } = useDatagridConfig();
     const columnsStore = useColumnsStore();
     const gridSizeStore = useGridSizeStore();
     const columns = columnsStore.visibleColumns;
@@ -46,10 +47,18 @@ export function GridHeader(): ReactElement {
                 {columnsHidable && (
                     <ColumnSelector
                         key="headers_column_selector"
+                        after={exportIconEnabled ? <ExportIcon /> : undefined}
                         columns={columnsStore.availableColumns}
                         id={gridId}
                         visibleLength={columns.length}
                     />
+                )}
+                {!columnsHidable && exportIconEnabled && (
+                    <div key="headers_export_icon" className="th column-selector" role="columnheader">
+                        <div className="column-selector-content">
+                            <ExportIcon />
+                        </div>
+                    </div>
                 )}
             </div>
         </div>

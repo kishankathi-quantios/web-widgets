@@ -28,6 +28,7 @@ export interface DatagridConfig {
     columnsHidable: boolean;
     columnsResizable: boolean;
     columnsSortable: boolean;
+    exportIconEnabled: boolean;
     isInteractive: boolean;
 }
 
@@ -45,7 +46,7 @@ export function datagridConfig(props: DatagridContainerProps): DatagridConfig {
         selectionType: selectionType(props),
         selectionMethod: selectionMethod(props),
         selectionMode: props.itemSelectionMode,
-        selectorColumnEnabled: props.columnsHidable,
+        selectorColumnEnabled: props.columnsHidable || props.onExportClick !== undefined,
         settingsStorageEnabled: isSettingsStorageEnabled(props),
         enableSelectAll: props.enableSelectAll,
         keepSelection: props.keepSelection,
@@ -57,6 +58,7 @@ export function datagridConfig(props: DatagridContainerProps): DatagridConfig {
         columnsFilterable: props.columnsFilterable,
         columnsResizable: props.columnsResizable,
         columnsSortable: props.columnsSortable,
+        exportIconEnabled: props.onExportClick !== undefined,
         isInteractive: isInteractive(props)
     };
 

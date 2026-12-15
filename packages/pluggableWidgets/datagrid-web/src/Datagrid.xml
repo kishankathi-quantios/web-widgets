@@ -197,6 +197,27 @@
                     <caption>On selection change</caption>
                     <description />
                 </property>
+                <property key="filtersPlaceholder" type="widgets" required="false">
+                    <caption>Filters placeholder</caption>
+                    <description />
+                </property>
+            </propertyGroup>
+            <propertyGroup caption="Export to Excel (Klea)">
+                <property key="onExportClick" type="action" required="false">
+                    <caption>On export icon click</caption>
+                    <description>Klea: when set, an export icon is shown in the header next to the column selector and runs this action on click. The nanoflow can take Grid Name (this grid's widget name) as an argument. Set file and sheet name in the argument table.</description>
+                    <actionVariables>
+                        <actionVariable key="gridName" caption="Grid Name" type="String" />
+                    </actionVariables>
+                </property>
+                <property key="exportIconLabel" type="textTemplate" required="false">
+                    <caption>Export icon label</caption>
+                    <description>Klea: tooltip and accessible name of the export icon.</description>
+                    <translations>
+                        <translation lang="en_US">Export to Excel</translation>
+                        <translation lang="nl_NL">Exporteren naar Excel</translation>
+                    </translations>
+                </property>
                 <property key="onBeforeExport" type="action" required="false">
                     <caption>On before export</caption>
                     <description />
@@ -223,10 +244,6 @@
                         <actionVariable key="startTime" caption="Start Time" type="DateTime" />
                         <actionVariable key="endTime" caption="End Time" type="DateTime" />
                     </actionVariables>
-                </property>
-                <property key="filtersPlaceholder" type="widgets" required="false">
-                    <caption>Filters placeholder</caption>
-                    <description />
                 </property>
             </propertyGroup>
         </propertyGroup>

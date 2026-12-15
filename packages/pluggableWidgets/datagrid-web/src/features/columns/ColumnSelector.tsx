@@ -7,7 +7,7 @@ import {
     useFloating,
     useInteractions
 } from "@floating-ui/react";
-import { ReactElement, useEffect, useMemo, useState } from "react";
+import { ReactElement, ReactNode, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { GridColumn } from "./GridColumn";
 import { FaEye } from "../../ui/icons/FaEye";
@@ -16,6 +16,8 @@ export interface ColumnSelectorProps {
     columns: GridColumn[];
     id?: string;
     label?: string;
+    /** Klea: extra control rendered after the eye button in the same header cell. */
+    after?: ReactNode;
     visibleLength: number;
 }
 
@@ -206,6 +208,7 @@ export function ColumnSelector(props: ColumnSelectorProps): ReactElement {
                 >
                     <FaEye />
                 </button>
+                {props.after}
             </div>
             {show && (
                 <FloatingFocusManager context={context} modal={false}>
