@@ -21,8 +21,21 @@ export const ExportIcon = observer(function ExportIcon(): ReactElement | null {
             title={label}
             type="button"
         >
-            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                <path d="M3 1.5A1.5 1.5 0 0 1 4.5 0h5.09a1.5 1.5 0 0 1 1.06.44l2.91 2.91A1.5 1.5 0 0 1 14 4.41V14.5a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 3 14.5v-13Zm1.5-.5a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5V5h-2.5A1.5 1.5 0 0 1 9 3.5V1H4.5Zm5.5.2V3.5a.5.5 0 0 0 .5.5h2.3L10 1.2ZM5.5 8h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1Zm0 2.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1 0-1Z" />
+            <svg
+                aria-hidden="true"
+                focusable="false"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
+                <path d="M9 15H2.7V1H9L12 4V8.5" strokeWidth="1" />
+                <path d="M9 1V4H12" strokeWidth="1" />
+                <path d="M4.9 8L7.9 11M7.9 8L4.9 11" strokeWidth="1.1" />
+                <path d="M12 10.5V15M10.8 13.8L12 15L13.2 13.8" strokeWidth="1" />
             </svg>
         </button>
     );
